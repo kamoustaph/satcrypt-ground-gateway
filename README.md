@@ -18,6 +18,7 @@ cpp/tools/encode_frame.cpp       CLI : écrit une trame dans un fichier
 cpp/tests/test_frame.cpp         tests GoogleTest
 rust/satcrypt-frame/             crate Rust : parse / encode + CLI decode_frame
 docs/FRAME_FORMAT.md             spécification du format de trame v1
+docs/THREAT_MODEL.md             modèle de menaces STRIDE
 ```
 
 ## Prérequis (Ubuntu / WSL)
