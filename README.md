@@ -1,5 +1,8 @@
 # SatCrypt Ground Gateway
 
+
+[![CI](https://github.com/kamoustaph/satcrypt-ground-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/kamoustaph/satcrypt-ground-gateway/actions/workflows/ci.yml)
+
 Passerelle logicielle sol (C++17 + Rust) qui chiffre et authentifie les télécommandes
 envoyées à un satellite simulé et vérifie la télémétrie reçue.
 
