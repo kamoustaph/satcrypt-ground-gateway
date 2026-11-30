@@ -1,0 +1,5 @@
+build/
+target/
+*.bin
+.vscode/
+compile_commands.json

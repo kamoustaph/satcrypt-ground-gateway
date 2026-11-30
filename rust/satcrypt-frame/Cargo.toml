@@ -1,0 +1,16 @@
+[package]
+name = "satcrypt-frame"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Parseur de trames SatCrypt (format v1)"
+
+[lib]
+name = "satcrypt_frame"
+path = "src/lib.rs"
+
+[[bin]]
+name = "decode_frame"
+path = "src/bin/decode_frame.rs"
+
+[dependencies]
