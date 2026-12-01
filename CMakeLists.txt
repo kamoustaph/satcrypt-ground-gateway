@@ -51,5 +51,5 @@ if(SATCRYPT_BUILD_TESTS)
 
     include(GoogleTest)
     gtest_discover_tests(test_frame)
-    gtest_discover_tests(test_crypto)
+    gtest_discover_tests(test_crypto NO_PRETTY_VALUES)
 endif()
