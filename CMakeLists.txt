@@ -15,11 +15,17 @@ target_compile_options(satcrypt_warnings INTERFACE
     -Wall -Wextra -Wpedantic -Werror
     -Wconversion -Wsign-conversion -Wshadow)
 
+# --- Dépendances -------------------------------------------------------------
+find_package(OpenSSL 3.0 REQUIRED)
+
 # --- Bibliothèque cœur -----------------------------------------------------
 add_library(satcrypt_core
-    cpp/src/frame.cpp)
+    cpp/src/frame.cpp
+    cpp/src/crypto.cpp)
 target_include_directories(satcrypt_core PUBLIC cpp/include)
-target_link_libraries(satcrypt_core PRIVATE satcrypt_warnings)
+target_link_libraries(satcrypt_core
+    PUBLIC OpenSSL::Crypto
+    PRIVATE satcrypt_warnings)
 
 # --- Outil CLI -------------------------------------------------------------
 add_executable(encode_frame cpp/tools/encode_frame.cpp)
@@ -40,6 +46,10 @@ if(SATCRYPT_BUILD_TESTS)
     enable_testing()
     add_executable(test_frame cpp/tests/test_frame.cpp)
     target_link_libraries(test_frame PRIVATE satcrypt_core satcrypt_warnings GTest::gtest_main)
+    add_executable(test_crypto cpp/tests/test_crypto.cpp)
+    target_link_libraries(test_crypto PRIVATE satcrypt_core satcrypt_warnings GTest::gtest_main)
+
     include(GoogleTest)
     gtest_discover_tests(test_frame)
+    gtest_discover_tests(test_crypto)
 endif()

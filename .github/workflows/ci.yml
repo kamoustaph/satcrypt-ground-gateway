@@ -15,6 +15,7 @@ jobs:
       CXX: ${{ matrix.compiler }}
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev
       - run: cmake --preset ${{ matrix.preset }}
       - run: cmake --build --preset ${{ matrix.preset }} -j
       - run: ctest --preset ${{ matrix.preset }}
@@ -34,5 +35,6 @@ jobs:
     needs: [cpp, rust]
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y libssl-dev
       - uses: dtolnay/rust-toolchain@stable
       - run: make interop
